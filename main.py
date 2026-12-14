@@ -16,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    # Validate the one-liner against every gate rule before writing it out.
+    assert LINE == LINE.strip(), "entry must not have surrounding whitespace"
     assert LINE.strip(), "entry must not be blank"
     assert "\n" not in LINE, "entry must be a single line"
     assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, limit {MAX_CHARS}"
